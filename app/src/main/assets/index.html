@@ -4,6 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sổ tay Tarot Waite (offline)</title>
+<meta name="theme-color" content="#6a3d7c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sổ tay Tarot">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>
+// Bản web (GitHub Pages): manifest, icon và service worker để cài lên màn hình chính, chạy offline.
+// App Android (appassets) và file mở trực tiếp không có các file này nên bỏ qua.
+if (/^https?:$/.test(location.protocol) && location.hostname !== "appassets.androidplatform.net") {
+  [["manifest", "manifest.webmanifest"], ["icon", "icon-192.png"], ["apple-touch-icon", "apple-touch-icon.png"]].forEach(([rel, href]) => {
+    const l = document.createElement("link"); l.rel = rel; l.href = href; document.head.appendChild(l);
+  });
+  if ("serviceWorker" in navigator && isSecureContext)
+    addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">

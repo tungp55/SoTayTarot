@@ -26,3 +26,14 @@ Lần đầu bấm "Nói", app sẽ xin quyền micro. Nhận giọng nói tiế
 ## Cập nhật nội dung
 
 Toàn bộ giao diện nằm trong `app/src/main/assets/index.html`. Thay file này rồi build lại. Muốn cài đè bản mới lên bản cũ, tăng `versionCode` trong `app/build.gradle`.
+
+## Bản web (GitHub Pages, cài được trên iPhone/iPad)
+
+Mỗi lần push lên `main`, workflow "Deploy web" đưa `index.html` cùng các file trong `web/` (manifest, icon, service worker) lên GitHub Pages:
+https://tungp55.github.io/SoTayTarot/
+
+- Lần đầu bật: Settings → Pages → Source chọn "GitHub Actions" (repo phải public nếu dùng GitHub miễn phí).
+- iPhone/iPad: mở link bằng Safari → Chia sẻ → Thêm vào MH chính. Android/máy tính: Chrome → Cài đặt ứng dụng.
+- Sau lần mở đầu tiên trang chạy offline; chỉ cần mạng khi gọi AI và nhận giọng nói.
+- Nhật ký và key lưu trên từng máy, không đồng bộ giữa các máy.
+- Bản mới được tải ngầm: mở app lần sau sẽ thấy bản mới.
